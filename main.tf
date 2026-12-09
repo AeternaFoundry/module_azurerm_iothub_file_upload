@@ -16,5 +16,15 @@ resource "azurerm_iothub_file_upload" "iothub_file_uploads" {
   max_delivery_count    = each.value.max_delivery_count
   notifications_enabled = each.value.notifications_enabled
   sas_ttl               = each.value.sas_ttl
+
+  dynamic "timeouts" {
+    for_each = each.value.timeouts != null ? [each.value.timeouts] : []
+    content {
+      create = timeouts.value.create
+      delete = timeouts.value.delete
+      read   = timeouts.value.read
+      update = timeouts.value.update
+    }
+  }
 }
 
